@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>K-Beauty Egypt</title>
+<meta name="claude:search" content="A personalized skincare and beauty website prototype. Take a skin-type quiz to get a daily routine, find your undertone to get foundation and concealer matches, save your profile, and shop Egyptian skincare products picked for you. Looks soft, dewy and rose-and-green, like a K-beauty shop.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7FBF9;--card:#fff;--ink:#1B2B28;--mute:#5E726E;--line:#D9E7E2;--mint:#E3F1EC;--rose:#C2255C;--rose-ink:#fff;--green:#14524B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1B19;--card:#17282A;--ink:#EAF4F1;--mute:#9DB5AF;--line:#26403C;--mint:#1B3331;--rose:#F06595;--rose-ink:#2A0B16;--green:#7FD6C6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1B19;--card:#17282A;--ink:#EAF4F1;--mute:#9DB5AF;--line:#26403C;--mint:#1B3331;--rose:#F06595;--rose-ink:#2A0B16;--green:#7FD6C6;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,8vw,3.2rem)}h2{font-size:1.7rem}h3{font-size:1.2rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.bar{max-width:880px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--green)}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:880px;margin:auto;padding:0 16px 10px}
+nav button{white-space:nowrap}
+main{max-width:880px;margin:auto;padding:20px 16px 60px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+nav button.on{background:var(--green);color:var(--bg);border-color:var(--green)}
+.pri{background:var(--rose);color:var(--rose-ink);border-color:var(--rose);font-weight:600}
+.hero{background:var(--mint);border-radius:28px 28px 28px 4px;padding:28px 22px;margin-bottom:20px}
+.hero p{color:var(--mute);max-width:46ch}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;border-radius:14px;margin:8px 0;padding:12px 14px}
+.opt:hover{border-color:var(--rose)}
+.prog{height:6px;background:var(--line);border-radius:9px;margin:10px 0 18px}.prog i{display:block;height:100%;background:var(--rose);border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.grid .card{margin:0;display:flex;flex-direction:column;gap:6px}
+.sw{height:54px;border-radius:12px}
+.tag{font-size:.8rem;color:var(--mute)}
+.price{font-weight:600;margin-top:auto}
+.step{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.step:first-of-type{border-top:0}
+.muted{color:var(--mute)}
+input{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:6px 0 12px}
+.badge{display:inline-block;background:var(--mint);color:var(--green);border-radius:999px;padding:3px 12px;font-weight:600;margin:2px 4px 2px 0}
+</style>
+</head>
+<body>
+<header>
+<div class="bar"><span class="brand">K-Beauty Egypt</span><button id="cartBtn" onclick="go('cart')">Cart (0)</button></div>
+<nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<script>
+var P=[
+{id:1,c:'cleanser',n:'Nile Gel Cleanser',t:['oily','combo'],pr:120},
+{id:2,c:'cleanser',n:'Oat Milk Cleanser',t:['dry','normal'],s:1,pr:135},
+{id:3,c:'serum',n:'Niacinamide 5% Serum',k:'acne',pr:210},
+{id:4,c:'serum',n:'Vitamin C Glow Serum',k:'spots',pr:260},
+{id:5,c:'serum',n:'Hyaluronic Water Serum',k:'dryness',pr:230},
+{id:6,c:'serum',n:'Centella Calm Serum',k:'sensitive',pr:240},
+{id:7,c:'moisturizer',n:'Aloe Water Gel',t:['oily','combo'],pr:150},
+{id:8,c:'moisturizer',n:'Ceramide Barrier Cream',t:['dry','normal'],s:1,pr:220},
+{id:9,c:'sunscreen',n:'Sheer Gel SPF 50',t:['oily','combo','normal'],s:1,pr:190},
+{id:10,c:'sunscreen',n:'Cream Sunscreen SPF 50',t:['dry'],pr:200},
+{id:11,c:'foundation',n:'Dewy Skin Tint',u:'warm',pr:280,col:'#C99A6E'},
+{id:12,c:'foundation',n:'Dewy Skin Tint',u:'cool',pr:280,col:'#D9A99A'},
+{id:13,c:'foundation',n:'Dewy Skin Tint',u:'neutral',pr:280,col:'#CFA683'},
+{id:14,c:'concealer',n:'Soft Focus Concealer',u:'warm',pr:170,col:'#D9AC7C'},
+{id:15,c:'concealer',n:'Soft Focus Concealer',u:'cool',pr:170,col:'#E2B4A5'},
+{id:16,c:'concealer',n:'Soft Focus Concealer',u:'neutral',pr:170,col:'#DAB08E'}];
+var QS={skin:[
+{q:'By midday, your face feels…',o:[['Shiny all over','oily'],['Shiny only on forehead and nose','combo'],['Tight or flaky','dry'],['Comfortable','normal']]},
+{q:'After washing, with nothing on it…',o:[['It feels tight right away','dry'],['It feels fine for an hour or more','normal'],['It gets oily again fast','oily'],['Only my T-zone gets oily','combo']]},
+{q:'Your pores look…',o:[['Large all over','oily'],['Large on nose and cheeks','combo'],['Almost invisible','dry'],['Small and even','normal']]},
+{q:'What bothers you most?',key:'concern',o:[['Pimples and breakouts','acne'],['Dark spots and dullness','spots'],['Dryness','dryness'],['Redness or stinging','sensitive']]}],
+under:[
+{q:'The veins on your wrist look…',o:[['Blue or purple','cool'],['Green','warm'],['A mix of both','neutral']]},
+{q:'Which jewelry suits you best?',o:[['Silver','cool'],['Gold','warm'],['Both look good','neutral']]},
+{q:'In strong sun, your skin…',o:[['Burns or turns pink','cool'],['Tans golden','warm'],['Burns, then tans','neutral']]},
+{q:'How deep is your skin tone?',key:'depth',o:[['Light','light'],['Medium','medium'],['Deep','deep']]}]};
+var S={name:'',email:'',skin:'',concern:'',under:'',depth:'',cart:[]},view='home',qz=null;
+try{var sv=localStorage.getItem('kbe');if(sv)S=Object.assign(S,JSON.parse(sv))}catch(e){}
+function save(){try{localStorage.setItem('kbe',JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var TABS=[['home','Home'],['skin','Skin quiz'],['under','Undertone'],['shop','Shop'],['me','My account']];
+function go(v){view=v;qz=null;draw();window.scrollTo(0,0)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function egp(n){return n+' EGP'}
+function pick(cat){var l=P.filter(function(p){return p.c==cat});
+ if(S.concern=='sensitive'){var s=l.filter(function(p){return p.s});if(s.length)l=s}
+ return l.find(function(p){return p.t&&p.t.indexOf(S.skin)>-1})||l[0]}
+function routine(){if(!S.skin)return null;
+ var sr=P.find(function(p){return p.c=='serum'&&p.k==S.concern});
+ return{am:[pick('cleanser'),sr,pick('moisturizer'),pick('sunscreen')],pm:[pick('cleanser'),sr,pick('moisturizer')]}}
+function match(){return P.filter(function(p){return p.u==S.under})}
+function forYou(){var r=routine(),o=[];if(r){o=o.concat(r.am)}if(S.under)o=o.concat(match());return o.filter(function(p,i,a){return p&&a.indexOf(p)==i})}
+function add(id){if(S.cart.indexOf(id)<0)S.cart.push(id);save();draw();}
+function row(p){var inC=S.cart.indexOf(p.id)>-1;
+ return '<div class="step"><div><strong>'+esc(p.n)+'</strong><div class="tag">'+p.c+(p.u?' · '+p.u+' undertone':'')+'</div></div><button class="'+(inC?'':'pri')+'" onclick="add('+p.id+')" '+(inC?'disabled':'')+'>'+(inC?'Added':'Add')+'</button></div>'}
+function prod(p){var inC=S.cart.indexOf(p.id)>-1;
+ return '<div class="card">'+(p.col?'<div class="sw" style="background:'+p.col+'"></div>':'')+'<div class="tag">'+p.c+(p.u?' · '+p.u:'')+'</div><h3>'+esc(p.n)+'</h3><div class="price">'+egp(p.pr)+'</div><button class="'+(inC?'':'pri')+'" onclick="add('+p.id+')" '+(inC?'disabled':'')+'>'+(inC?'In cart':'Add to cart')+'</button></div>'}
+function quizUI(kind){
+ if(!qz||qz.kind!=kind)qz={kind:kind,i:0,a:[]};
+ var qs=QS[kind],q=qs[qz.i];
+ var h='<h2>'+(kind=='skin'?'Find your skin type':'Find your undertone')+'</h2><div class="prog"><i style="width:'+(qz.i/qs.length*100)+'%"></i></div><p><strong>'+q.q+'</strong></p>';
+ q.o.forEach(function(o,j){h+='<button class="opt" onclick="ans('+j+')">'+o[0]+'</button>'});
+ return h}
+function ans(j){var qs=QS[qz.kind],q=qs[qz.i],v=q.o[j][1];qz.a.push({k:q.key||'v',v:v});
+ if(++qz.i<qs.length){draw();return}
+ var t={},k=qz.kind;
+ qz.a.forEach(function(x){if(x.k=='v')t[x.v]=(t[x.v]||0)+1;else S[x.k]=x.v});
+ var best=Object.keys(t).sort(function(a,b){return t[b]-t[a]})[0];
+ if(k=='skin')S.skin=best;else S.under=best;
+ save();qz=null;view=k=='skin'?'skinres':'underres';draw()}
+function routineUI(){var r=routine();if(!r)return '';
+ return '<div class="card"><h3>Morning</h3>'+r.am.map(row).join('')+'</div><div class="card"><h3>Evening</h3>'+r.pm.map(row).join('')+'</div>'}
+function draw(){
+ $('nav').innerHTML=TABS.map(function(t){var on=view==t[0]||(view=='skinres'&&t[0]=='skin')||(view=='underres'&&t[0]=='under');return '<button class="'+(on?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
+ $('cartBtn').textContent='Cart ('+S.cart.length+')';
+ var h='';
+ if(view=='home'){
+  h='<div class="hero"><h1>Skincare that fits your skin, made in Egypt.</h1><p>Take a two-minute quiz, get a daily routine, find shades that match your undertone, and shop products picked for you.</p><div class="row"><button class="pri" onclick="go(\'skin\')">Build my routine</button><button onclick="go(\'under\')">Find my undertone</button></div></div>'+
+  '<div class="grid"><div class="card"><h3>Your routine</h3><p class="muted">Cleanser, serum, moisturizer and sunscreen for morning and evening.</p></div><div class="card"><h3>Your shades</h3><p class="muted">Warm, cool or neutral: we match foundation and concealer to you.</p></div><div class="card"><h3>Your account</h3><p class="muted">Results are saved, so you never repeat a quiz.</p></div></div>'}
+ else if(view=='skin'||view=='under')h='<div class="card">'+quizUI(view)+'</div>';
+ else if(view=='skinres'){h='<h2>Your skin is '+S.skin+'</h2><p class="muted">Main concern: '+S.concern+'. Here is your daily routine.</p>'+routineUI()+'<button onclick="go(\'skin\')">Retake quiz</button> <button class="pri" onclick="go(\'shop\')">Shop for me</button>'}
+ else if(view=='underres'){h='<h2>You have a '+S.under+' undertone</h2><p class="muted">Skin depth: '+S.depth+'. These shades suit you.</p><div class="grid">'+match().map(prod).join('')+'</div><p><button onclick="go(\'under\')">Retake quiz</button></p>'}
+ else if(view=='shop'){var fy=forYou();
+  h='<h2>Shop</h2>'+(fy.length?'<h3>Picked for you</h3><div class="grid" style="margin:12px 0 24px">'+fy.map(prod).join('')+'</div><h3>Everything else</h3>':'<p class="muted">Take the quizzes to see products picked for you.</p>')+'<div class="grid" style="margin-top:12px">'+P.filter(function(p){return fy.indexOf(p)<0}).map(prod).join('')+'</div>'}
+ else if(view=='cart'){var it=S.cart.map(function(id){return P.find(function(p){return p.id==id})}),tot=it.reduce(function(a,p){return a+p.pr},0);
+  h='<h2>Your cart</h2>'+(it.length?'<div class="card">'+it.map(function(p){return '<div class="step"><div><strong>'+esc(p.n)+'</strong><div class="tag">'+egp(p.pr)+'</div></div><button onclick="rm('+p.id+')">Remove</button></div>'}).join('')+'<div class="step"><strong>Total</strong><strong>'+egp(tot)+'</strong></div></div><button class="pri" onclick="done()">Place order</button>':'<p class="muted">Your cart is empty.</p><button class="pri" onclick="go(\'shop\')">Go to shop</button>')}
+ else if(view=='ordered'){h='<div class="hero"><h2>Order received</h2><p>This is a prototype, so no payment was taken. Connect a payment provider to go live.</p></div>'}
+ else if(view=='me'){
+  h='<h2>My account</h2><div class="card"><label for="nm">Name</label><input id="nm" value="'+esc(S.name)+'" autocomplete="name"><label for="em">Email</label><input id="em" type="email" value="'+esc(S.email)+'" autocomplete="email"><button class="pri" onclick="prof()">Save my details</button> <span id="ok" class="tag"></span></div>'+
+  '<div class="card"><h3>Saved results</h3><p>'+(S.skin?'<span class="badge">'+S.skin+' skin</span><span class="badge">'+S.concern+'</span>':'<span class="muted">No skin quiz yet.</span>')+(S.under?'<span class="badge">'+S.under+' undertone</span><span class="badge">'+S.depth+'</span>':'')+'</p>'+(S.skin?'<button onclick="go(\'skinres\')">See my routine</button> ':'')+(S.under?'<button onclick="go(\'underres\')">See my shades</button>':'')+'</div>'+
+  '<p class="tag">Your details stay on this device only. A real launch needs a database and secure login.</p><button onclick="wipe()">Delete my saved data</button>'}
+ $('app').innerHTML=h}
+function rm(id){S.cart=S.cart.filter(function(x){return x!=id});save();draw()}
+function done(){S.cart=[];save();view='ordered';draw()}
+function prof(){S.name=$('nm').value.trim();S.email=$('em').value.trim();save();$('ok').textContent='Saved.';$('cartBtn').focus}
+function wipe(){S={name:'',email:'',skin:'',concern:'',under:'',depth:'',cart:[]};save();draw()}
+draw();
+</script>
+</body>
+</html>
